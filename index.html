@@ -1,641 +1,332 @@
 <!doctype html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#10110f" />
-    <title>Pedro Picelli | Desenvolvedor Web</title>
+    <meta name="theme-color" content="#07080a" />
+    <title>Pedro Picelli | Desenvolvedor, criador e mídia ao vivo</title>
     <meta
       name="description"
-      content="Portfólio de Pedro Picelli. Desenvolvimento front-end e full-stack, interfaces responsivas e projetos que conectam tecnologia e negócios."
+      content="Pedro Picelli: desenvolvedor de sites e aplicativos com IA, e responsável por telão, iluminação e transmissão na mídia da igreja. Uma volta em 3D pela minha história."
     />
-    <meta property="og:title" content="Pedro Picelli | Desenvolvedor Web" />
+    <meta property="og:title" content="Pedro Picelli | Uma volta pela minha história" />
     <meta
       property="og:description"
-      content="Conheça meus projetos, minha trajetória e vamos conversar."
+      content="Código, IA, telão, luz e transmissão. Role a página e acelere."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/pedro.webp" as="image" />
     <link rel="stylesheet" href="styles.css" />
-    <script src="script.js" defer></script>
-    <script src="scene.js" defer></script>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/vendor/three.module.min.js",
+          "three/addons/": "./assets/vendor/addons/"
+        }
+      }
+    </script>
+    <script src="story.js" defer></script>
+    <script type="module" src="app.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <!-- CENA 3D: partículas em WebGL que mudam de forma com a rolagem (scene.js). -->
-    <canvas class="scene" aria-hidden="true"></canvas>
-    <!-- NAVEGAÇÃO: links para as seções desta página. -->
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="wordmark" href="#inicio" aria-label="Pedro Picelli, início"
-          >pedro<span>picelli</span><i>.</i></a
-        >
-        <nav aria-label="Navegação principal">
-          <a href="#projetos">Projetos <span>05</span></a
-          ><a href="#sobre">Sobre mim</a
-          ><a class="nav-contact" href="#contato"
-            >Vamos conversar
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="lucide lucide-arrow-up-right"
-              aria-hidden="true"
-            >
-              <path d="M7 7h10v10"></path>
-              <path d="M7 17 17 7"></path></svg
-          ></a>
-        </nav>
-      </div>
+
+    <!-- CENA 3D: a rede que conecta tudo ao meu perfil (app.js). -->
+    <canvas class="stage" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- CABEÇALHO -->
+    <header class="topbar">
+      <a class="wordmark" href="#largada" aria-label="Pedro Picelli, início"
+        >pedro<b>picelli</b><i>.</i></a
+      >
+      <nav class="topnav" aria-label="Navegação principal">
+        <a href="#garagem">Projetos</a>
+        <a href="#bandeirada" class="topnav-cta">Vamos conversar ↗</a>
+      </nav>
     </header>
+
+    <!-- PAINEL DE ONBOARD: velocidade, marcha, luzes de RPM e progresso da volta. -->
+    <div class="hud" aria-hidden="true">
+      <div class="hud-top">
+        <span class="hud-lap">VOLTA <b>01</b>/01</span>
+        <span class="hud-sector">SETOR <b data-hud="sector">01</b> · <span data-hud="name">LARGADA</span></span>
+        <span class="hud-live"><i></i> ONBOARD</span>
+      </div>
+      <div class="hud-wheel">
+        <div class="hud-rpm" data-hud="rpm">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="hud-readout">
+          <div class="hud-speed"><b data-hud="speed">0</b><span>KM/H</span></div>
+          <div class="hud-gear"><span>MARCHA</span><b data-hud="gear">N</b></div>
+          <div class="hud-delta"><span>DRS</span><b data-hud="drs">OFF</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Linha do tempo da volta: cada marcador leva a um capítulo. -->
+    <nav class="lap" aria-label="Capítulos">
+      <div class="lap-track"><div class="lap-fill" data-hud="lap"></div></div>
+      <ol>
+        <li><a href="#largada"><span>01</span> Largada</a></li>
+        <li><a href="#piloto"><span>02</span> Piloto</a></li>
+        <li><a href="#quem-sou"><span>03</span> Quem sou</a></li>
+        <li><a href="#codigo"><span>04</span> Código</a></li>
+        <li><a href="#palco"><span>05</span> Palco</a></li>
+        <li><a href="#garagem"><span>06</span> Projetos</a></li>
+        <li><a href="#trajetoria"><span>07</span> Trajetória</a></li>
+        <li><a href="#bandeirada"><span>08</span> Contato</a></li>
+      </ol>
+    </nav>
+
     <main id="conteudo">
-      <section class="hero container" id="inicio" aria-labelledby="hero-title">
-        <div class="hero-top">
-          <span class="eyebrow"><span class="status-dot"></span> DESENVOLVEDOR WEB</span
-          ><span class="location"
-            ><svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="lucide lucide-map-pin"
-              aria-hidden="true"
-            >
-              <path
-                d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
-              ></path>
-              <circle cx="12" cy="10" r="3"></circle>
-            </svg>
-            Americana, SP · Brasil</span
-          >
-        </div>
-        <h1 id="hero-title">
-          Ideias que viram<br /><span>experiências</span><span class="hero-period">.</span>
-        </h1>
-        <div class="hero-bottom">
-          <div class="hero-intro">
-            <p>
-              Sou <strong>Pedro Picelli.</strong> Conecto código, design e visão de negócio para
-              construir experiências na web.
+      <!-- 01 · LARGADA: as cinco luzes acendem com a rolagem e apagam na largada. -->
+      <section class="chapter" id="largada" data-name="LARGADA" style="--len: 230vh">
+        <div class="pin">
+          <div class="intro">
+            <p class="kicker" data-show="0,0.62">PORTFÓLIO · 2026 · AMERICANA, SP</p>
+            <div class="lights" role="img" aria-label="Luzes de largada">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h1 class="title" data-show="0,0.62">
+              <span>Pedro</span><span>Picelli</span>
+            </h1>
+            <p class="intro-sub" data-show="0,0.62">
+              Desenvolvedor de sites e aplicativos com IA.<br />Telão, luz e transmissão ao vivo.
             </p>
-            <div class="hero-actions">
-              <a class="button primary" href="#projetos"
-                >Explorar projetos
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="lucide lucide-arrow-down"
-                  aria-hidden="true"
-                >
-                  <path d="M12 5v14"></path>
-                  <path d="m19 12-7 7-7-7"></path></svg></a
-              ><a
-                class="text-link"
-                href="https://github.com/PedroPicelli7"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="17"
-                  height="17"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="lucide lucide-arrow-up-right"
-                  aria-hidden="true"
-                >
-                  <path d="M7 7h10v10"></path>
-                  <path d="M7 17 17 7"></path></svg
-              ></a>
-            </div>
+            <p class="lights-out" data-show="0.64,1">
+              <span>Luzes apagadas.</span><b>E lá vamos nós.</b>
+            </p>
+            <p class="scroll-hint" data-show="0,0.08">
+              <span>Role para acelerar</span><i></i>
+            </p>
           </div>
-          <div class="hero-signature">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="30"
-              height="30"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="lucide lucide-code-xml"
-              aria-hidden="true"
-            >
-              <path d="m18 16 4-4-4-4"></path>
-              <path d="m6 8-4 4 4 4"></path>
-              <path d="m14.5 4-5 16"></path></svg
-            ><span>FRONT-END &amp; FULL-STACK</span><span>DA IDEIA À INTERFACE.</span>
-          </div>
-        </div>
-        <div class="hero-foot">
-          <span>PORTFÓLIO / 2026</span
-          ><a href="#projetos"
-            >Continue explorando
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="lucide lucide-arrow-down"
-              aria-hidden="true"
-            >
-              <path d="M12 5v14"></path>
-              <path d="m19 12-7 7-7-7"></path></svg
-          ></a>
         </div>
       </section>
-      <!-- PROJETOS: cada article é um projeto. Edite os títulos, descrições, tags e links. -->
-      <section id="projetos" class="projects-section container" aria-labelledby="projects-title">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow section-label">01 / TRABALHOS SELECIONADOS</span>
-            <h2 id="projects-title">Do código<br />para o mundo<span class="accent">.</span></h2>
-          </div>
-          <p>
-            Projetos pessoais que exploram interfaces, produtos digitais e soluções para negócios.
-          </p>
-        </div>
-        <div class="projects-grid">
-          <article class="project-card">
-            <a
-              class="project-cover base"
-              href="https://base-mkt.vercel.app/auth.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Abrir projeto BaseMKT em uma nova aba"
-              ><div class="cover-top"><span>APLICAÇÃO FULL-STACK</span><span>01 / 05</span></div>
-              <div class="cover-title">BaseMKT<span>Estratégia. Processos. Performance.</span></div>
-              <div class="cover-foot">
-                <span>EXPLORAR PROJETO</span
-                ><span class="cover-arrow"
-                  ><svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="lucide lucide-arrow-up-right"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 7h10v10"></path>
-                    <path d="M7 17 17 7"></path></svg
-                ></span></div
-            ></a>
-            <div class="project-info">
-              <div class="project-name">
-                <h3>
-                  <a
-                    href="https://base-mkt.vercel.app/auth.html"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >BaseMKT</a
-                  >
-                </h3>
-                <span>01</span>
-              </div>
-              <p>
-                Um espaço para a operação de marketing: autenticação, quadro Kanban e calculadoras
-                financeiras, com dados integrados ao Supabase.
-              </p>
-              <ul class="tags" aria-label="Tecnologias e características">
-                <li>Next.js</li>
-                <li>Supabase</li>
-                <li>Vercel</li>
-              </ul>
-            </div>
-          </article>
-          <article class="project-card">
-            <a
-              class="project-cover phlox"
-              href="https://ecommerce-3d-demo.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Abrir projeto PHLOX em uma nova aba"
-              ><div class="cover-top">
-                <span>E-COMMERCE · EXPERIÊNCIA 3D</span><span>02 / 05</span>
-              </div>
-              <div class="cover-title">PHLOX<span>Uma nova dimensão para o e-commerce.</span></div>
-              <div class="cover-foot">
-                <span>EXPLORAR PROJETO</span
-                ><span class="cover-arrow"
-                  ><svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="lucide lucide-arrow-up-right"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 7h10v10"></path>
-                    <path d="M7 17 17 7"></path></svg
-                ></span></div
-            ></a>
-            <div class="project-info">
-              <div class="project-name">
-                <h3>
-                  <a
-                    href="https://ecommerce-3d-demo.vercel.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >PHLOX</a
-                  >
-                </h3>
-                <span>02</span>
-              </div>
-              <p>
-                Demonstração de e-commerce de fones de ouvido que explora apresentação de produtos
-                em 3D e uma identidade visual imersiva.
-              </p>
-              <ul class="tags" aria-label="Tecnologias e características">
-                <li>E-commerce</li>
-                <li>3D</li>
-                <li>Interface</li>
-              </ul>
-            </div>
-          </article>
-          <article class="project-card">
-            <a
-              class="project-cover infinity"
-              href="https://infinitypass-lp.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Abrir projeto InfinityPass em uma nova aba"
-              ><div class="cover-top">
-                <span>LANDING PAGE · MARKETING</span><span>03 / 05</span>
-              </div>
-              <div class="cover-title">InfinityPass<span>Marketing descomplicado.</span></div>
-              <div class="cover-foot">
-                <span>EXPLORAR PROJETO</span
-                ><span class="cover-arrow"
-                  ><svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="lucide lucide-arrow-up-right"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 7h10v10"></path>
-                    <path d="M7 17 17 7"></path></svg
-                ></span></div
-            ></a>
-            <div class="project-info">
-              <div class="project-name">
-                <h3>
-                  <a
-                    href="https://infinitypass-lp.vercel.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >InfinityPass</a
-                  >
-                </h3>
-                <span>03</span>
-              </div>
-              <p>
-                Landing page para apresentar um guia de marketing digital, com uma jornada focada em
-                explicar a proposta e captar o interesse do visitante.
-              </p>
-              <ul class="tags" aria-label="Tecnologias e características">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-              </ul>
-            </div>
-          </article>
-          <article class="project-card">
-            <a
-              class="project-cover elcomerc"
-              href="https://elcomerc.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Abrir projeto Elcomerc em uma nova aba"
-              ><div class="cover-top">
-                <span>CATÁLOGO DIGITAL · MOBILE</span><span>04 / 05</span>
-              </div>
-              <div class="cover-title">Elcomerc<span>Do catálogo para a conversa.</span></div>
-              <div class="cover-foot">
-                <span>EXPLORAR PROJETO</span
-                ><span class="cover-arrow"
-                  ><svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="lucide lucide-arrow-up-right"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 7h10v10"></path>
-                    <path d="M7 17 17 7"></path></svg
-                ></span></div
-            ></a>
-            <div class="project-info">
-              <div class="project-name">
-                <h3>
-                  <a href="https://elcomerc.vercel.app" target="_blank" rel="noopener noreferrer"
-                    >Elcomerc</a
-                  >
-                </h3>
-                <span>04</span>
-              </div>
-              <p>
-                Catálogo de ferramentas e acessórios automotivos pensado para o celular, com
-                integração ao Google Maps e direcionamento de pedidos ao WhatsApp.
-              </p>
-              <ul class="tags" aria-label="Tecnologias e características">
-                <li>TypeScript</li>
-                <li>Next.js</li>
-                <li>WhatsApp</li>
-              </ul>
-            </div>
-          </article>
-          <article class="project-card">
-            <a
-              class="project-cover previous"
-              href="https://portifolio-pearl-seven-21.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Abrir projeto Portfólio / v.01 em uma nova aba"
-              ><div class="cover-top">
-                <span>IDENTIDADE DIGITAL · FRONT-END</span><span>05 / 05</span>
-              </div>
-              <div class="cover-title">
-                Portfólio / v.01<span>O começo de uma trajetória.</span>
-              </div>
-              <div class="cover-foot">
-                <span>EXPLORAR PROJETO</span
-                ><span class="cover-arrow"
-                  ><svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="lucide lucide-arrow-up-right"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 7h10v10"></path>
-                    <path d="M7 17 17 7"></path></svg
-                ></span></div
-            ></a>
-            <div class="project-info">
-              <div class="project-name">
-                <h3>
-                  <a
-                    href="https://portifolio-pearl-seven-21.vercel.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Portfólio / v.01</a
-                  >
-                </h3>
-                <span>05</span>
-              </div>
-              <p>
-                Minha primeira vitrine de projetos, formação e experiências. Um registro da evolução
-                da minha identidade como desenvolvedor.
-              </p>
-              <ul class="tags" aria-label="Tecnologias e características">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </section>
-      <!-- SOBRE MIM: foto, apresentação, formação e tecnologias. -->
-      <section class="about-section container" id="sobre">
-        <span class="eyebrow section-label">02 / SOBRE MIM</span>
-        <div class="about-grid">
-          <div class="portrait-wrap">
-            <img
-              src="assets/pedro.webp"
-              alt="Pedro Picelli"
-              width="600"
-              height="720"
-              loading="lazy"
-            /><span class="portrait-caption">PEDRO PICELLI <span>AMERICANA, SP</span></span>
-          </div>
-          <div class="about-content">
-            <h2>
-              Curiosidade para aprender.<br /><span class="muted">Código para construir.</span>
+
+      <!-- 02 · VISÃO DO PILOTO: a câmera dispara e a foto passa pelo painel. -->
+      <section class="chapter" id="piloto" data-name="VISÃO DO PILOTO" style="--len: 320vh">
+        <div class="pin">
+          <div class="pilot">
+            <p class="tag" data-show="0.05,0.95">02 / VISÃO DO PILOTO</p>
+            <h2 class="mega" data-show="0.12,0.5">
+              <span>Sou</span> <span>Pedro.</span>
             </h2>
-            <p>
-              Sou estudante de Ciência da Computação e desenvolvedor web, com interesse em front-end
-              e full-stack. Gosto de transformar ideias em interfaces claras e funcionais.
-            </p>
-            <p>
-              Minha visão de marketing e negócios me ajuda a conectar as escolhas técnicas à jornada
-              de quem usa o produto.
-            </p>
-            <a
-              class="text-link"
-              href="https://wa.me/5519989767179"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Vamos conversar
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-arrow-up-right"
-                aria-hidden="true"
-              >
-                <path d="M7 7h10v10"></path>
-                <path d="M7 17 17 7"></path></svg
-            ></a>
-          </div>
-        </div>
-        <div class="education">
-          <h3>Minha formação</h3>
-          <div>
-            <span class="education-time">2024 — ATUAL</span>
-            <h4>Ciência da Computação</h4>
-            <p>FAM · Faculdade de Americana</p>
-            <span class="education-note">6º semestre · Em busca de estágio em tecnologia</span>
-          </div>
-          <div>
-            <span class="education-time">2021 — 2023</span>
-            <h4>Desenvolvimento de Sistemas</h4>
-            <p>Etec Polivalente de Americana · Formação técnica</p>
-          </div>
-        </div>
-        <div class="skills-heading">
-          <h3>Tecnologias que fazem parte do meu trabalho</h3>
-          <span>APRENDIZADO CONTÍNUO</span>
-        </div>
-        <div class="skills-grid">
-          <div>
-            <span>01 / INTERFACES</span>
-            <h4>Front-end</h4>
-            <p>JavaScript · TypeScript · React · Next.js · Tailwind CSS</p>
-          </div>
-          <div>
-            <span>02 / DADOS E INTEGRAÇÕES</span>
-            <h4>Back-end</h4>
-            <p>Supabase · SQL · Prisma · Zod</p>
-            <small>Conhecimentos básicos a intermediários</small>
-          </div>
-          <div>
-            <span>03 / CRIAÇÃO E ENTREGA</span>
-            <h4>Ferramentas</h4>
-            <p>Figma · Git · GitHub · Vercel</p>
+            <h2 class="mega mega-right" data-show="0.52,0.95">
+              <span>Movido a</span> <span class="lime">ideias.</span>
+            </h2>
           </div>
         </div>
       </section>
-      <!-- CONTATO: seus links de WhatsApp, LinkedIn, GitHub e e-mail. -->
-      <section class="contact-section" id="contato">
-        <div class="container">
-          <span class="eyebrow section-label">03 / CONTATO</span>
-          <h2>Uma boa conversa.<br /><span>Um novo começo.</span></h2>
-          <div class="contact-bottom">
-            <p>
-              Aberto a oportunidades em desenvolvimento web.<br />Vamos construir o próximo projeto?
-            </p>
-            <a
-              class="button primary"
-              href="https://wa.me/5519989767179"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Chamar no WhatsApp
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="19"
-                height="19"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-arrow-up-right"
-                aria-hidden="true"
-              >
-                <path d="M7 7h10v10"></path>
-                <path d="M7 17 17 7"></path></svg
-            ></a>
+
+      <!-- 03 · QUEM SOU EU: foto, qualidades e telemetria. -->
+      <section class="chapter" id="quem-sou" data-name="QUEM SOU EU" style="--len: 260vh">
+        <div class="pin">
+          <div class="about">
+            <figure class="photo" data-show="0.04,1">
+              <img src="assets/pedro.webp" alt="Pedro Picelli" width="2048" height="2048" />
+              <figcaption><span>PEDRO PICELLI</span><span>AMERICANA, SP</span></figcaption>
+            </figure>
+            <div class="about-text">
+              <p class="tag" data-show="0.04,1">03 / QUEM SOU EU</p>
+              <h2 data-show="0.08,1">
+                Programador por escolha.<br /><span class="dim">Criador por natureza.</span>
+              </h2>
+              <p data-show="0.16,1">
+                Estudo Ciência da Computação e construo sites e aplicativos usando IA como copiloto.
+                Fora do código, cuido da mídia da minha igreja: telão, iluminação e transmissão ao vivo.
+              </p>
+              <ul class="traits" aria-label="Qualidades">
+                <li data-show="0.24,1">Curioso</li>
+                <li data-show="0.27,1">Criativo</li>
+                <li data-show="0.30,1">Aprende rápido</li>
+                <li data-show="0.33,1">Visão de negócio</li>
+                <li data-show="0.36,1">Trabalha bem sob pressão (ao vivo)</li>
+              </ul>
+              <!-- TELEMETRIA: ajuste os valores em data-value (0 a 100). -->
+              <div class="telemetry" data-show="0.42,1">
+                <div class="telemetry-head"><span>TELEMETRIA</span><span>PONTOS FORTES</span></div>
+                <div class="bar" data-value="90"><span>Front-end</span><i></i><b>90</b></div>
+                <div class="bar" data-value="85"><span>IA aplicada</span><i></i><b>85</b></div>
+                <div class="bar" data-value="80"><span>Mídia ao vivo</span><i></i><b>80</b></div>
+                <div class="bar" data-value="75"><span>Design de interface</span><i></i><b>75</b></div>
+                <div class="bar" data-value="65"><span>Back-end</span><i></i><b>65</b></div>
+              </div>
+            </div>
           </div>
-          <div class="contact-links">
-            <a
-              href="https://www.linkedin.com/in/pedropicelli/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >LinkedIn
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-arrow-up-right"
-                aria-hidden="true"
-              >
-                <path d="M7 7h10v10"></path>
-                <path d="M7 17 17 7"></path></svg></a
-            ><a href="https://github.com/PedroPicelli7" target="_blank" rel="noopener noreferrer"
-              >GitHub
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-arrow-up-right"
-                aria-hidden="true"
-              >
-                <path d="M7 7h10v10"></path>
-                <path d="M7 17 17 7"></path></svg></a
-            ><a href="mailto:pedropicelli80@gmail.com"
-              >pedropicelli80@gmail.com
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-arrow-up-right"
-                aria-hidden="true"
-              >
-                <path d="M7 7h10v10"></path>
-                <path d="M7 17 17 7"></path></svg
-            ></a>
+        </div>
+      </section>
+
+      <!-- 04 · CÓDIGO: sites e apps com IA. -->
+      <section class="chapter" id="codigo" data-name="CÓDIGO + IA" style="--len: 240vh">
+        <div class="pin">
+          <div class="split">
+            <p class="tag" data-show="0.05,0.95">04 / CÓDIGO + IA</p>
+            <h2 class="big" data-show="0.08,0.95">
+              Eu escrevo o código.<br /><span class="lime">A IA acelera.</span>
+            </h2>
+            <div class="pillars">
+              <article data-show="0.25,0.95">
+                <span>01</span>
+                <h3>Sites</h3>
+                <p>Landing pages, portfólios e catálogos rápidos, responsivos e prontos para converter.</p>
+              </article>
+              <article data-show="0.35,0.95">
+                <span>02</span>
+                <h3>Aplicativos</h3>
+                <p>Sistemas web com login, banco de dados e painéis, do protótipo ao deploy.</p>
+              </article>
+              <article data-show="0.45,0.95">
+                <span>03</span>
+                <h3>IA no fluxo</h3>
+                <p>Uso IA para prototipar, revisar e entregar mais rápido, sem abrir mão da qualidade.</p>
+              </article>
+            </div>
+            <p class="stack" data-show="0.55,0.95">
+              JavaScript · TypeScript · React · Next.js · Tailwind · Supabase · SQL · Prisma · Zod · Figma · Git · Vercel
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 · PALCO: mídia da igreja. -->
+      <section class="chapter" id="palco" data-name="PALCO · MÍDIA" style="--len: 300vh">
+        <div class="pin">
+          <div class="stagecopy">
+            <p class="tag" data-show="0.05,0.95">05 / PALCO</p>
+            <h2 class="big" data-show="0.08,0.95">
+              Quando a luz acende,<br /><span class="lime">eu estou por trás.</span>
+            </h2>
+            <p class="lede" data-show="0.14,0.95">Na mídia da minha igreja, cuido do que todo mundo vê e de quem assiste de casa.</p>
+            <div class="media-list">
+              <article data-show="0.25,0.95">
+                <span class="media-icon">▣</span>
+                <div><h3>Telão</h3><p>Desenvolvo os aplicativos que projetam letras, avisos e conteúdo no telão.</p></div>
+              </article>
+              <article data-show="0.4,0.95">
+                <span class="media-icon">✦</span>
+                <div><h3>Iluminação</h3><p>Monto e opero a luz do palco para cada momento do culto.</p></div>
+              </article>
+              <article data-show="0.55,0.95">
+                <span class="media-icon rec">●</span>
+                <div><h3>Transmissão</h3><p>Coloco o culto ao vivo na internet, com câmera, áudio e cortes em tempo real.</p></div>
+              </article>
+            </div>
+          </div>
+          <div class="onair" data-show="0.55,0.95" aria-hidden="true">
+            <i></i> AO VIVO <span data-hud="timecode">00:00:00</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 · GARAGEM: projetos em cards 3D clicáveis. Cada article é um projeto. -->
+      <section class="chapter" id="garagem" data-name="GARAGEM · PROJETOS" style="--len: 520vh">
+        <div class="pin">
+          <div class="garage">
+            <div class="garage-head">
+              <p class="tag">06 / GARAGEM</p>
+              <h2>Do código<br />para o mundo<span class="lime">.</span></h2>
+              <p class="garage-hint">Clique no card para abrir · role para trocar</p>
+            </div>
+            <div class="projects">
+              <article class="project" data-color="#c5f277" data-ink="#17200f" data-kind="APLICAÇÃO FULL-STACK">
+                <span class="project-num">01 / 05</span>
+                <h3><a href="https://base-mkt.vercel.app/auth.html" target="_blank" rel="noopener noreferrer">BaseMKT</a></h3>
+                <p class="project-line">Estratégia. Processos. Performance.</p>
+                <p>Um espaço para a operação de marketing: autenticação, quadro Kanban e calculadoras financeiras, com dados no Supabase.</p>
+                <ul><li>Next.js</li><li>Supabase</li><li>Vercel</li></ul>
+              </article>
+              <article class="project" data-color="#cdc2ef" data-ink="#251843" data-kind="E-COMMERCE · 3D">
+                <span class="project-num">02 / 05</span>
+                <h3><a href="https://ecommerce-3d-demo.vercel.app" target="_blank" rel="noopener noreferrer">PHLOX</a></h3>
+                <p class="project-line">Uma nova dimensão para o e-commerce.</p>
+                <p>Demonstração de e-commerce de fones de ouvido com apresentação de produtos em 3D e identidade imersiva.</p>
+                <ul><li>E-commerce</li><li>3D</li><li>Interface</li></ul>
+              </article>
+              <article class="project" data-color="#dcded5" data-ink="#23261f" data-kind="LANDING PAGE · MARKETING">
+                <span class="project-num">03 / 05</span>
+                <h3><a href="https://infinitypass-lp.vercel.app" target="_blank" rel="noopener noreferrer">InfinityPass</a></h3>
+                <p class="project-line">Marketing descomplicado.</p>
+                <p>Landing page de um guia de marketing digital, com uma jornada que explica a proposta e capta o interesse.</p>
+                <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+              </article>
+              <article class="project" data-color="#a9d5d2" data-ink="#102b2b" data-kind="CATÁLOGO DIGITAL · MOBILE">
+                <span class="project-num">04 / 05</span>
+                <h3><a href="https://elcomerc.vercel.app" target="_blank" rel="noopener noreferrer">Elcomerc</a></h3>
+                <p class="project-line">Do catálogo para a conversa.</p>
+                <p>Catálogo de ferramentas automotivas pensado para o celular, com Google Maps e pedidos direto no WhatsApp.</p>
+                <ul><li>TypeScript</li><li>Next.js</li><li>WhatsApp</li></ul>
+              </article>
+              <article class="project" data-color="#2a2e24" data-ink="#e4e8dc" data-kind="IDENTIDADE DIGITAL">
+                <span class="project-num">05 / 05</span>
+                <h3><a href="https://portifolio-pearl-seven-21.vercel.app" target="_blank" rel="noopener noreferrer">Portfólio v.01</a></h3>
+                <p class="project-line">O começo de uma trajetória.</p>
+                <p>Minha primeira vitrine de projetos e experiências. O registro de onde essa corrida começou.</p>
+                <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 · TRAJETÓRIA: formação em setores. -->
+      <section class="chapter" id="trajetoria" data-name="TRAJETÓRIA" style="--len: 260vh">
+        <div class="pin">
+          <div class="career">
+            <p class="tag" data-show="0.04,1">07 / TRAJETÓRIA</p>
+            <h2 class="big" data-show="0.06,1">Cada setor,<br /><span class="lime">uma volta mais rápida.</span></h2>
+            <ol class="sectors">
+              <li data-show="0.2,1">
+                <span class="sector-id">S1</span>
+                <span class="sector-time">2021 — 2023</span>
+                <h3>Desenvolvimento de Sistemas</h3>
+                <p>Etec Polivalente de Americana · Formação técnica</p>
+              </li>
+              <li data-show="0.38,1">
+                <span class="sector-id">S2</span>
+                <span class="sector-time">2024 — ATUAL</span>
+                <h3>Ciência da Computação</h3>
+                <p>FAM · Faculdade de Americana · 6º semestre</p>
+              </li>
+              <li data-show="0.56,1" class="sector-next">
+                <span class="sector-id">S3</span>
+                <span class="sector-time">PRÓXIMO</span>
+                <h3>Estágio em tecnologia</h3>
+                <p>Em busca da próxima equipe. Pode ser a sua.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 · BANDEIRADA: contato. -->
+      <section class="chapter chapter-end" id="bandeirada" data-name="BANDEIRADA" style="--len: 170vh">
+        <div class="pin">
+          <div class="finish">
+            <p class="tag" data-show="0.1,1">08 / BANDEIRADA</p>
+            <h2 class="huge" data-show="0.15,1">Uma boa conversa.<br /><span class="lime">Um novo começo.</span></h2>
+            <p class="lede" data-show="0.3,1">Código, palco, projetos e trajetória: tudo se conecta aqui. Aberto a estágio, freelas e projetos. Vamos construir o próximo?</p>
+            <div class="finish-actions" data-show="0.4,1">
+              <a class="button" href="https://wa.me/5519989767179" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp ↗</a>
+              <a href="https://www.linkedin.com/in/pedropicelli/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a href="https://github.com/PedroPicelli7" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="mailto:pedropicelli80@gmail.com">pedropicelli80@gmail.com ↗</a>
+            </div>
+            <footer class="footer" data-show="0.4,1">
+              <span>© 2026 Pedro Picelli</span>
+              <span>Feito com intenção. Pilotado com cuidado.</span>
+              <a href="#largada">Voltar à largada ↑</a>
+            </footer>
           </div>
         </div>
       </section>
     </main>
-    <footer class="container footer">
-      <span>© 2026 Pedro Picelli</span><span>Feito com intenção. Desenvolvido com cuidado.</span
-      ><a href="#inicio">Voltar ao topo ↑</a>
-    </footer>
   </body>
 </html>
