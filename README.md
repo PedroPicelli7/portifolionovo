@@ -1,58 +1,56 @@
 # Pedro Picelli — Portfólio
 
-Uma volta em 3D pela minha história. A rolagem é o acelerador: as luzes de largada apagam, a câmera dispara até a minha foto e depois visita cada núcleo de uma rede que conecta tudo ao meu perfil: código, palco (mídia da igreja), projetos, trajetória e contato.
+Um tour em 3D por um PC em que cada componente conta uma parte da minha história. Abre com a visão de pódio da F1 (eu no P1, com holofotes e confete). Ao rolar, o sistema liga e a câmera percorre a placa-mãe: trilhas luminosas levam dados do processador, que sou eu, até cada peça.
 
 ## Visualizar
 
-O site usa módulos JavaScript, então precisa de um servidor local (abrir o `index.html` direto do disco não carrega a cena 3D). Na pasta do projeto:
+O site usa módulos JavaScript, então precisa de um servidor local (abrir o `index.html` direto do disco não carrega a cena 3D):
 
 ```bash
 npx serve .
-```
-
-ou
-
-```bash
-python3 -m http.server
 ```
 
 Na Vercel funciona sem configuração: é um site estático, sem etapa de build.
 
 ## Capítulos
 
-| # | Capítulo | Na tela | Na cena 3D |
-|---|----------|---------|------------|
-| 01 | Largada | Luzes de largada e nome | A rede vista de longe |
-| 02 | Visão do piloto | "Sou Pedro. Movido a ideias." | Voo em alta velocidade até a foto, que passa e some |
-| 03 | Quem sou eu | Texto, qualidades e telemetria | Foto no centro com qualidades em órbita |
-| 04 | Código + IA | Sites, aplicativos e IA | Núcleo com tecnologias conectadas |
-| 05 | Palco | Telão, iluminação e transmissão | Telão animado, feixes de luz e nó "ao vivo" |
-| 06 | Garagem | Projeto da frente | Cards 3D clicáveis |
-| 07 | Trajetória | Etec, FAM e estágio | Corrente de setores |
-| 08 | Bandeirada | Contato | A rede inteira, com nós de contato clicáveis |
+| # | Componente | Conteúdo |
+|---|------------|----------|
+| 00 | Pódio | Abertura: foto no P1, tarja de transmissão e dados rápidos |
+| 01 | Processador | Quem sou eu; os 8 núcleos são minhas qualidades |
+| 02 | Memória RAM | Tecnologias, um pente por área |
+| 03 | Placa de vídeo | O que eu construo: sites, aplicativos e experiências 3D |
+| 04 | Saídas | Mídia da igreja: telão (HDMI), iluminação (DMX) e transmissão (LIVE) |
+| 05 | SSD | Projetos em cards 3D clicáveis |
+| 06 | BIOS | Trajetória em formato de boot log |
+| 07 | Conecte-se | Contato, com o PC inteiro ao fundo |
 
 ## Arquivos
 
 - `index.html`: todo o conteúdo, legível mesmo sem a cena 3D.
-- `styles.css`: tema, painel de onboard, capítulos e regras para celular.
-- `story.js`: lê a rolagem, mostra os textos (`data-show="início,fim"`), acende as luzes e atualiza o painel.
-- `app.js`: a cena 3D (three.js): rede, foto, núcleos, cards, pulsos, rastros de velocidade e roteiro da câmera.
-- `assets/vendor/`: three.js r170 e os módulos de pós-processamento (brilho), com a licença MIT.
+- `styles.css`: tema, capítulos, painéis e regras para celular.
+- `story.js`: lê a rolagem, mostra os textos (`data-show="início,fim"`), atualiza o índice, a barra de progresso e o projeto da frente.
+- `app.js`: a cena 3D (three.js): pódio, placa-mãe, componentes, trilhas, pulsos de dados, cards e roteiro da câmera.
+- `assets/vendor/`: three.js r170 e módulos de ambiente e pós-processamento, com a licença MIT.
 - `assets/pedro.webp`, `assets/icon.svg`, `assets/fonts/`: foto, ícone e fontes Geist.
 
 ## Personalizar
 
-- **Textos e projetos**: edite `index.html`. Cada `<article class="project">` vira um card 3D; as cores do card vêm de `data-color` e `data-ink`.
-- **Telemetria**: ajuste os valores em `data-value` (0 a 100) no capítulo "Quem sou eu".
-- **Qualidades em órbita e itens dos núcleos**: listas em `center()`, `codeHub()`, `stageHub()`, `careerHub()` e `contactHub()`, em `app.js`.
-- **Duração de cada capítulo**: `--len` em cada `<section class="chapter">` (quanto maior, mais rolagem).
+- **Textos e projetos**: edite `index.html`. Cada `<article class="project">` vira um card 3D; as cores vêm de `data-color` e `data-ink`.
+- **Texto gravado no processador**: função `cpu()` em `app.js`.
+- **Posição da câmera em cada capítulo**: objeto `VIEWS` e função `chapterPose()` em `app.js`.
+- **Duração de cada capítulo**: `--len` em cada `<section class="chapter">`.
 - **Cores**: variáveis no início de `styles.css` e constantes `LIME`, `VIOLET` e `RED` em `app.js`.
 
-## Acessibilidade
+## Qualidade
 
-- Sem WebGL, a cena não aparece e a página mostra todo o conteúdo, com os projetos em lista.
-- Com "movimento reduzido" ativado no sistema, desfoques, granulado, rastros e animações contínuas são desligados.
-- Todos os links da cena 3D também existem como links comuns na página.
+Testado em 1440×900, 1280×680, 390×844 e 360×640:
+
+- nenhum texto cortado e sem rolagem horizontal;
+- fontes de no mínimo 12 px e áreas de toque de no mínimo 44 px;
+- nenhuma violação WCAG 2.1 AA no axe-core;
+- navegação por teclado: o conteúdo focado aparece e só o projeto visível entra na ordem do Tab;
+- sem JavaScript, todo o conteúdo aparece (projetos em lista); com movimento reduzido, confete, pulsos e ventoinhas param.
 
 ## Contato
 

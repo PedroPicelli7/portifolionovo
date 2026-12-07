@@ -3,21 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#07080a" />
-    <title>Pedro Picelli | Desenvolvedor, criador e mídia ao vivo</title>
+    <meta name="theme-color" content="#050607" />
+    <title>Pedro Picelli | Desenvolvedor web, IA e mídia ao vivo</title>
     <meta
       name="description"
-      content="Pedro Picelli: desenvolvedor de sites e aplicativos com IA, e responsável por telão, iluminação e transmissão na mídia da igreja. Uma volta em 3D pela minha história."
+      content="Pedro Picelli: desenvolvedor de sites e aplicativos com IA, estudante de Ciência da Computação e responsável por telão, iluminação e transmissão na mídia da igreja."
     />
-    <meta property="og:title" content="Pedro Picelli | Uma volta pela minha história" />
+    <meta property="og:title" content="Pedro Picelli | O processador por trás das ideias" />
     <meta
       property="og:description"
-      content="Código, IA, telão, luz e transmissão. Role a página e acelere."
+      content="Um tour em 3D por um PC onde cada componente conta uma parte da minha história."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
-    <link rel="preload" href="assets/pedro.webp" as="image" />
+    <link rel="preload" href="assets/pedro.webp" as="image" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <script>
       document.documentElement.classList.add("js");
@@ -36,203 +36,161 @@
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <!-- CENA 3D: a rede que conecta tudo ao meu perfil (app.js). -->
+    <!-- CENA 3D: pódio e o PC montado na placa-mãe (app.js). -->
     <canvas class="stage" aria-hidden="true"></canvas>
     <div class="vignette" aria-hidden="true"></div>
-    <div class="grain" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"><i data-ui="progress"></i></div>
 
-    <!-- CABEÇALHO -->
     <header class="topbar">
-      <a class="wordmark" href="#largada" aria-label="Pedro Picelli, início"
-        >pedro<b>picelli</b><i>.</i></a
-      >
+      <a class="wordmark" href="#podio" aria-label="Pedro Picelli, início">pedro<b>picelli</b><i>.</i></a>
       <nav class="topnav" aria-label="Navegação principal">
-        <a href="#garagem">Projetos</a>
-        <a href="#bandeirada" class="topnav-cta">Vamos conversar ↗</a>
+        <a href="#ssd">Projetos</a>
+        <a href="#contato" class="topnav-cta">Vamos conversar ↗</a>
       </nav>
     </header>
 
-    <!-- PAINEL DE ONBOARD: velocidade, marcha, luzes de RPM e progresso da volta. -->
-    <div class="hud" aria-hidden="true">
-      <div class="hud-top">
-        <span class="hud-lap">VOLTA <b>01</b>/01</span>
-        <span class="hud-sector">SETOR <b data-hud="sector">01</b> · <span data-hud="name">LARGADA</span></span>
-        <span class="hud-live"><i></i> ONBOARD</span>
-      </div>
-      <div class="hud-wheel">
-        <div class="hud-rpm" data-hud="rpm">
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        </div>
-        <div class="hud-readout">
-          <div class="hud-speed"><b data-hud="speed">0</b><span>KM/H</span></div>
-          <div class="hud-gear"><span>MARCHA</span><b data-hud="gear">N</b></div>
-          <div class="hud-delta"><span>DRS</span><b data-hud="drs">OFF</b></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Linha do tempo da volta: cada marcador leva a um capítulo. -->
-    <nav class="lap" aria-label="Capítulos">
-      <div class="lap-track"><div class="lap-fill" data-hud="lap"></div></div>
+    <!-- Índice dos componentes: leva a cada capítulo. -->
+    <nav class="index" aria-label="Componentes">
       <ol>
-        <li><a href="#largada"><span>01</span> Largada</a></li>
-        <li><a href="#piloto"><span>02</span> Piloto</a></li>
-        <li><a href="#quem-sou"><span>03</span> Quem sou</a></li>
-        <li><a href="#codigo"><span>04</span> Código</a></li>
-        <li><a href="#palco"><span>05</span> Palco</a></li>
-        <li><a href="#garagem"><span>06</span> Projetos</a></li>
-        <li><a href="#trajetoria"><span>07</span> Trajetória</a></li>
-        <li><a href="#bandeirada"><span>08</span> Contato</a></li>
+        <li><a href="#podio"><span>00</span><b>Pódio</b></a></li>
+        <li><a href="#cpu"><span>01</span><b>Processador</b></a></li>
+        <li><a href="#ram"><span>02</span><b>Memória</b></a></li>
+        <li><a href="#gpu"><span>03</span><b>Placa de vídeo</b></a></li>
+        <li><a href="#io"><span>04</span><b>Saídas</b></a></li>
+        <li><a href="#ssd"><span>05</span><b>Projetos</b></a></li>
+        <li><a href="#bios"><span>06</span><b>BIOS</b></a></li>
+        <li><a href="#contato"><span>07</span><b>Conecte-se</b></a></li>
       </ol>
     </nav>
 
     <main id="conteudo">
-      <!-- 01 · LARGADA: as cinco luzes acendem com a rolagem e apagam na largada. -->
-      <section class="chapter" id="largada" data-name="LARGADA" style="--len: 230vh">
-        <div class="pin">
-          <div class="intro">
-            <p class="kicker" data-show="0,0.62">PORTFÓLIO · 2026 · AMERICANA, SP</p>
-            <div class="lights" role="img" aria-label="Luzes de largada">
-              <span></span><span></span><span></span><span></span><span></span>
+      <!-- 00 · PÓDIO: abertura com a visão de pódio da F1. -->
+      <section class="chapter" id="podio" data-name="Pódio" style="--len: 220vh">
+        <div class="pin pin-podium">
+          <p class="kicker" data-show="0,0.7">PORTFÓLIO 2026 · AMERICANA, SP</p>
+          <div class="lower-third" data-show="0.02,0.7">
+            <span class="lt-pos">P1</span>
+            <div class="lt-body">
+              <h1>Pedro <b>Picelli</b></h1>
+              <p>Desenvolvedor web · IA · Mídia ao vivo</p>
             </div>
-            <h1 class="title" data-show="0,0.62">
-              <span>Pedro</span><span>Picelli</span>
-            </h1>
-            <p class="intro-sub" data-show="0,0.62">
-              Desenvolvedor de sites e aplicativos com IA.<br />Telão, luz e transmissão ao vivo.
-            </p>
-            <p class="lights-out" data-show="0.64,1">
-              <span>Luzes apagadas.</span><b>E lá vamos nós.</b>
-            </p>
-            <p class="scroll-hint" data-show="0,0.08">
-              <span>Role para acelerar</span><i></i>
-            </p>
+            <span class="lt-flag" aria-hidden="true"></span>
           </div>
+          <dl class="podium-stats" data-show="0.18,0.7">
+            <div><dt>Formação</dt><dd>Ciência da Computação · 6º sem.</dd></div>
+            <div><dt>Especialidade</dt><dd>Sites e apps com IA</dd></div>
+            <div><dt>Status</dt><dd class="ok">Aberto a estágio</dd></div>
+          </dl>
+          <p class="scroll-hint" data-show="0,0.12"><span>Role para ligar o sistema</span><i></i></p>
+          <p class="boot" data-show="0.74,1" aria-hidden="true">
+            <span>POWER ON</span><b>Iniciando o sistema<em>…</em></b>
+          </p>
         </div>
       </section>
 
-      <!-- 02 · VISÃO DO PILOTO: a câmera dispara e a foto passa pelo painel. -->
-      <section class="chapter" id="piloto" data-name="VISÃO DO PILOTO" style="--len: 320vh">
+      <!-- 01 · PROCESSADOR: quem sou eu. Os núcleos são as qualidades. -->
+      <section class="chapter" id="cpu" data-name="Processador" style="--len: 260vh">
         <div class="pin">
-          <div class="pilot">
-            <p class="tag" data-show="0.05,0.95">02 / VISÃO DO PILOTO</p>
-            <h2 class="mega" data-show="0.12,0.5">
-              <span>Sou</span> <span>Pedro.</span>
-            </h2>
-            <h2 class="mega mega-right" data-show="0.52,0.95">
-              <span>Movido a</span> <span class="lime">ideias.</span>
-            </h2>
-          </div>
-        </div>
-      </section>
-
-      <!-- 03 · QUEM SOU EU: foto, qualidades e telemetria. -->
-      <section class="chapter" id="quem-sou" data-name="QUEM SOU EU" style="--len: 260vh">
-        <div class="pin">
-          <div class="about">
-            <figure class="photo" data-show="0.04,1">
-              <img src="assets/pedro.webp" alt="Pedro Picelli" width="2048" height="2048" />
-              <figcaption><span>PEDRO PICELLI</span><span>AMERICANA, SP</span></figcaption>
-            </figure>
-            <div class="about-text">
-              <p class="tag" data-show="0.04,1">03 / QUEM SOU EU</p>
-              <h2 data-show="0.08,1">
-                Programador por escolha.<br /><span class="dim">Criador por natureza.</span>
-              </h2>
-              <p data-show="0.16,1">
-                Estudo Ciência da Computação e construo sites e aplicativos usando IA como copiloto.
-                Fora do código, cuido da mídia da minha igreja: telão, iluminação e transmissão ao vivo.
-              </p>
-              <ul class="traits" aria-label="Qualidades">
-                <li data-show="0.24,1">Curioso</li>
-                <li data-show="0.27,1">Criativo</li>
-                <li data-show="0.30,1">Aprende rápido</li>
-                <li data-show="0.33,1">Visão de negócio</li>
-                <li data-show="0.36,1">Trabalha bem sob pressão (ao vivo)</li>
+          <div class="panel">
+            <p class="tag" data-show="0.06,0.94">01 / PROCESSADOR</p>
+            <h2 data-show="0.08,0.94">O processador<br /><span class="lime">por trás das ideias.</span></h2>
+            <p class="lede" data-show="0.14,0.94">
+              Sou Pedro, estudante de Ciência da Computação e desenvolvedor de sites e aplicativos. Uso IA como
+              copiloto e trago visão de marketing e negócios para cada escolha técnica.
+            </p>
+            <div class="spec" data-show="0.22,0.94">
+              <div class="spec-head"><span>NÚCLEOS ATIVOS</span><span>8 / 8</span></div>
+              <ul class="cores">
+                <li><span>C0</span>Curiosidade</li>
+                <li><span>C1</span>Criatividade</li>
+                <li><span>C2</span>Aprendo rápido</li>
+                <li><span>C3</span>Visão de negócio</li>
+                <li><span>C4</span>Foco no usuário</li>
+                <li><span>C5</span>Calma ao vivo</li>
+                <li><span>C6</span>Trabalho em equipe</li>
+                <li><span>C7</span>Comunicação</li>
               </ul>
-              <!-- TELEMETRIA: ajuste os valores em data-value (0 a 100). -->
-              <div class="telemetry" data-show="0.42,1">
-                <div class="telemetry-head"><span>TELEMETRIA</span><span>PONTOS FORTES</span></div>
-                <div class="bar" data-value="90"><span>Front-end</span><i></i><b>90</b></div>
-                <div class="bar" data-value="85"><span>IA aplicada</span><i></i><b>85</b></div>
-                <div class="bar" data-value="80"><span>Mídia ao vivo</span><i></i><b>80</b></div>
-                <div class="bar" data-value="75"><span>Design de interface</span><i></i><b>75</b></div>
-                <div class="bar" data-value="65"><span>Back-end</span><i></i><b>65</b></div>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 04 · CÓDIGO: sites e apps com IA. -->
-      <section class="chapter" id="codigo" data-name="CÓDIGO + IA" style="--len: 240vh">
+      <!-- 02 · MEMÓRIA: tecnologias, um pente por área. -->
+      <section class="chapter" id="ram" data-name="Memória" style="--len: 240vh">
         <div class="pin">
-          <div class="split">
-            <p class="tag" data-show="0.05,0.95">04 / CÓDIGO + IA</p>
-            <h2 class="big" data-show="0.08,0.95">
-              Eu escrevo o código.<br /><span class="lime">A IA acelera.</span>
-            </h2>
-            <div class="pillars">
-              <article data-show="0.25,0.95">
-                <span>01</span>
-                <h3>Sites</h3>
-                <p>Landing pages, portfólios e catálogos rápidos, responsivos e prontos para converter.</p>
+          <div class="panel">
+            <p class="tag" data-show="0.06,0.94">02 / MEMÓRIA RAM</p>
+            <h2 data-show="0.08,0.94">O que eu carrego<br /><span class="lime">na memória.</span></h2>
+            <div class="dimms">
+              <article data-show="0.18,0.94">
+                <header><span>DIMM 1</span><h3>Front-end</h3></header>
+                <p>JavaScript · TypeScript · React · Next.js · Tailwind CSS</p>
               </article>
-              <article data-show="0.35,0.95">
-                <span>02</span>
-                <h3>Aplicativos</h3>
-                <p>Sistemas web com login, banco de dados e painéis, do protótipo ao deploy.</p>
+              <article data-show="0.26,0.94">
+                <header><span>DIMM 2</span><h3>Back-end</h3></header>
+                <p>Supabase · SQL · Prisma · Zod <small>(básico a intermediário)</small></p>
               </article>
-              <article data-show="0.45,0.95">
-                <span>03</span>
-                <h3>IA no fluxo</h3>
-                <p>Uso IA para prototipar, revisar e entregar mais rápido, sem abrir mão da qualidade.</p>
+              <article data-show="0.34,0.94">
+                <header><span>DIMM 3</span><h3>Ferramentas</h3></header>
+                <p>Figma · Git · GitHub · Vercel</p>
+              </article>
+              <article data-show="0.42,0.94">
+                <header><span>DIMM 4</span><h3>IA no fluxo</h3></header>
+                <p>Prototipar, revisar e entregar mais rápido, sem abrir mão da qualidade.</p>
               </article>
             </div>
-            <p class="stack" data-show="0.55,0.95">
-              JavaScript · TypeScript · React · Next.js · Tailwind · Supabase · SQL · Prisma · Zod · Figma · Git · Vercel
-            </p>
           </div>
         </div>
       </section>
 
-      <!-- 05 · PALCO: mídia da igreja. -->
-      <section class="chapter" id="palco" data-name="PALCO · MÍDIA" style="--len: 300vh">
+      <!-- 03 · PLACA DE VÍDEO: o que eu construo. -->
+      <section class="chapter" id="gpu" data-name="Placa de vídeo" style="--len: 240vh">
         <div class="pin">
-          <div class="stagecopy">
-            <p class="tag" data-show="0.05,0.95">05 / PALCO</p>
-            <h2 class="big" data-show="0.08,0.95">
-              Quando a luz acende,<br /><span class="lime">eu estou por trás.</span>
-            </h2>
-            <p class="lede" data-show="0.14,0.95">Na mídia da minha igreja, cuido do que todo mundo vê e de quem assiste de casa.</p>
-            <div class="media-list">
-              <article data-show="0.25,0.95">
-                <span class="media-icon">▣</span>
-                <div><h3>Telão</h3><p>Desenvolvo os aplicativos que projetam letras, avisos e conteúdo no telão.</p></div>
-              </article>
-              <article data-show="0.4,0.95">
-                <span class="media-icon">✦</span>
-                <div><h3>Iluminação</h3><p>Monto e opero a luz do palco para cada momento do culto.</p></div>
-              </article>
-              <article data-show="0.55,0.95">
-                <span class="media-icon rec">●</span>
-                <div><h3>Transmissão</h3><p>Coloco o culto ao vivo na internet, com câmera, áudio e cortes em tempo real.</p></div>
-              </article>
-            </div>
-          </div>
-          <div class="onair" data-show="0.55,0.95" aria-hidden="true">
-            <i></i> AO VIVO <span data-hud="timecode">00:00:00</span>
+          <div class="panel">
+            <p class="tag" data-show="0.06,0.94">03 / PLACA DE VÍDEO</p>
+            <h2 data-show="0.08,0.94">Ideias entram.<br /><span class="lime">Interfaces saem.</span></h2>
+            <p class="lede" data-show="0.14,0.94">Do rascunho no Figma ao deploy na Vercel, eu renderizo a ideia até ela virar produto.</p>
+            <ol class="pipeline">
+              <li data-show="0.22,0.94"><b>Sites</b><span>Landing pages, portfólios e catálogos rápidos e responsivos.</span></li>
+              <li data-show="0.3,0.94"><b>Aplicativos</b><span>Sistemas web com login, banco de dados e painéis.</span></li>
+              <li data-show="0.38,0.94"><b>Experiências 3D</b><span>Interfaces interativas, como este portfólio.</span></li>
+            </ol>
           </div>
         </div>
       </section>
 
-      <!-- 06 · GARAGEM: projetos em cards 3D clicáveis. Cada article é um projeto. -->
-      <section class="chapter" id="garagem" data-name="GARAGEM · PROJETOS" style="--len: 520vh">
+      <!-- 04 · SAÍDAS: mídia da igreja. -->
+      <section class="chapter" id="io" data-name="Saídas" style="--len: 240vh">
+        <div class="pin">
+          <div class="panel">
+            <p class="tag" data-show="0.06,0.94">04 / SAÍDAS DE SINAL</p>
+            <h2 data-show="0.08,0.94">Fora do código,<br /><span class="lime">eu cuido do sinal.</span></h2>
+            <p class="lede" data-show="0.14,0.94">Na mídia da minha igreja, garanto o que o público vê no culto e de casa.</p>
+            <ul class="ports">
+              <li data-show="0.22,0.94">
+                <span class="port">HDMI</span>
+                <div><h3>Telão</h3><p>Desenvolvo os aplicativos que projetam letras, avisos e conteúdo.</p></div>
+              </li>
+              <li data-show="0.3,0.94">
+                <span class="port">DMX</span>
+                <div><h3>Iluminação</h3><p>Monto e opero a luz do palco para cada momento.</p></div>
+              </li>
+              <li data-show="0.38,0.94">
+                <span class="port live">LIVE</span>
+                <div><h3>Transmissão</h3><p>Coloco o culto ao vivo, com câmera, áudio e cortes em tempo real.</p></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 · SSD: projetos em cards 3D clicáveis. Cada article é um projeto. -->
+      <section class="chapter" id="ssd" data-name="Projetos" style="--len: 520vh">
         <div class="pin">
           <div class="garage">
             <div class="garage-head">
-              <p class="tag">06 / GARAGEM</p>
-              <h2>Do código<br />para o mundo<span class="lime">.</span></h2>
+              <p class="tag">05 / ARMAZENAMENTO</p>
+              <h2>Projetos<br /><span class="lime">salvos no SSD.</span></h2>
               <p class="garage-hint">Clique no card para abrir · role para trocar</p>
             </div>
             <div class="projects">
@@ -268,7 +226,7 @@
                 <span class="project-num">05 / 05</span>
                 <h3><a href="https://portifolio-pearl-seven-21.vercel.app" target="_blank" rel="noopener noreferrer">Portfólio v.01</a></h3>
                 <p class="project-line">O começo de uma trajetória.</p>
-                <p>Minha primeira vitrine de projetos e experiências. O registro de onde essa corrida começou.</p>
+                <p>Minha primeira vitrine de projetos e experiências. O registro de onde tudo começou.</p>
                 <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
               </article>
             </div>
@@ -276,53 +234,49 @@
         </div>
       </section>
 
-      <!-- 07 · TRAJETÓRIA: formação em setores. -->
-      <section class="chapter" id="trajetoria" data-name="TRAJETÓRIA" style="--len: 260vh">
+      <!-- 06 · BIOS: trajetória em formato de boot log. -->
+      <section class="chapter" id="bios" data-name="BIOS" style="--len: 240vh">
         <div class="pin">
-          <div class="career">
-            <p class="tag" data-show="0.04,1">07 / TRAJETÓRIA</p>
-            <h2 class="big" data-show="0.06,1">Cada setor,<br /><span class="lime">uma volta mais rápida.</span></h2>
-            <ol class="sectors">
-              <li data-show="0.2,1">
-                <span class="sector-id">S1</span>
-                <span class="sector-time">2021 — 2023</span>
-                <h3>Desenvolvimento de Sistemas</h3>
-                <p>Etec Polivalente de Americana · Formação técnica</p>
+          <div class="panel">
+            <p class="tag" data-show="0.06,0.94">06 / BIOS · TRAJETÓRIA</p>
+            <h2 data-show="0.08,0.94">Meu histórico<br /><span class="lime">de inicialização.</span></h2>
+            <ol class="bootlog">
+              <li data-show="0.2,0.94">
+                <span class="bl-time">2021 — 2023</span>
+                <div><h3>Desenvolvimento de Sistemas</h3><p>Etec Polivalente de Americana · Formação técnica</p></div>
+                <span class="bl-state ok">OK</span>
               </li>
-              <li data-show="0.38,1">
-                <span class="sector-id">S2</span>
-                <span class="sector-time">2024 — ATUAL</span>
-                <h3>Ciência da Computação</h3>
-                <p>FAM · Faculdade de Americana · 6º semestre</p>
+              <li data-show="0.3,0.94">
+                <span class="bl-time">2024 — atual</span>
+                <div><h3>Ciência da Computação</h3><p>FAM · Faculdade de Americana · 6º semestre</p></div>
+                <span class="bl-state run">EM EXECUÇÃO</span>
               </li>
-              <li data-show="0.56,1" class="sector-next">
-                <span class="sector-id">S3</span>
-                <span class="sector-time">PRÓXIMO</span>
-                <h3>Estágio em tecnologia</h3>
-                <p>Em busca da próxima equipe. Pode ser a sua.</p>
+              <li data-show="0.4,0.94">
+                <span class="bl-time">Próximo</span>
+                <div><h3>Estágio em tecnologia</h3><p>Em busca da próxima equipe. Pode ser a sua.</p></div>
+                <span class="bl-state wait">AGUARDANDO</span>
               </li>
             </ol>
           </div>
         </div>
       </section>
 
-      <!-- 08 · BANDEIRADA: contato. -->
-      <section class="chapter chapter-end" id="bandeirada" data-name="BANDEIRADA" style="--len: 170vh">
+      <!-- 07 · CONECTE-SE: contato. -->
+      <section class="chapter chapter-end" id="contato" data-name="Conecte-se" style="--len: 170vh">
         <div class="pin">
-          <div class="finish">
-            <p class="tag" data-show="0.1,1">08 / BANDEIRADA</p>
-            <h2 class="huge" data-show="0.15,1">Uma boa conversa.<br /><span class="lime">Um novo começo.</span></h2>
-            <p class="lede" data-show="0.3,1">Código, palco, projetos e trajetória: tudo se conecta aqui. Aberto a estágio, freelas e projetos. Vamos construir o próximo?</p>
-            <div class="finish-actions" data-show="0.4,1">
+          <div class="panel panel-wide">
+            <p class="tag" data-show="0.08,1">07 / CONECTE-SE</p>
+            <h2 class="huge" data-show="0.12,1">Sistema pronto.<br /><span class="lime">Vamos construir o próximo?</span></h2>
+            <p class="lede" data-show="0.22,1">Aberto a estágio, freelas e projetos. Respondo rápido no WhatsApp.</p>
+            <div class="actions" data-show="0.3,1">
               <a class="button" href="https://wa.me/5519989767179" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp ↗</a>
               <a href="https://www.linkedin.com/in/pedropicelli/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
               <a href="https://github.com/PedroPicelli7" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
               <a href="mailto:pedropicelli80@gmail.com">pedropicelli80@gmail.com ↗</a>
             </div>
-            <footer class="footer" data-show="0.4,1">
+            <footer class="footer" data-show="0.3,1">
               <span>© 2026 Pedro Picelli</span>
-              <span>Feito com intenção. Pilotado com cuidado.</span>
-              <a href="#largada">Voltar à largada ↑</a>
+              <a href="#podio">Voltar ao pódio ↑</a>
             </footer>
           </div>
         </div>
