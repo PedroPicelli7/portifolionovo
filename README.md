@@ -11,6 +11,7 @@ Abra `index.html` no navegador. O conteúdo funciona sem instalar dependências 
 - `index.html`: apresentação, cinco projetos, formação e contatos.
 - `styles.css`: tema, tipografia, layout e regras para telas menores.
 - `script.js`: animações ao rolar a página.
+- `scene.js`: cena 3D em WebGL puro, sem bibliotecas (veja abaixo).
 - `assets/pedro.webp`: foto do perfil.
 - `assets/icon.svg`: ícone da aba.
 - `assets/fonts/`: fontes locais Geist e Geist Mono, com suas licenças.
@@ -21,9 +22,17 @@ Edite os textos e links em `index.html`. Cada `<article class="project-card">` r
 
 As cores principais estão nas variáveis `--background`, `--foreground` e `--primary`, no início de `styles.css`. O tempo das animações fica em `duration`, no arquivo `script.js`.
 
+## Cena 3D
+
+Cerca de 9 mil partículas (5 mil no celular) mudam de forma conforme a rolagem: esfera no início, galáxia nos projetos, nó no "Sobre mim" e a palavra "olá." no contato. O cursor afasta as partículas, e um clique fora de links gera uma onda de choque.
+
+- Para trocar a palavra do contato, altere `text("olá.")` em `scene.js`.
+- Posição, tamanho e brilho de cada etapa ficam em `desktopFrames` e `mobileFrames`.
+- Sem WebGL, o canvas é removido e o site continua igual. Com movimento reduzido, a esfera aparece parada.
+
 ## Publicar
 
-Este é um site estático: publique a pasta principal do repositório, mantendo `index.html`, `styles.css`, `script.js` e `assets/` juntos. Não há etapa de compilação nem dependência de um servidor de aplicação.
+Este é um site estático: publique a pasta principal do repositório, mantendo `index.html`, `styles.css`, `script.js`, `scene.js` e `assets/` juntos. Não há etapa de compilação nem dependência de um servidor de aplicação.
 
 Use o endereço definitivo da hospedagem no QR code do currículo.
 

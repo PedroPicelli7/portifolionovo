@@ -19,9 +19,12 @@
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
+    <script src="scene.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <!-- CENA 3D: partículas em WebGL que mudam de forma com a rolagem (scene.js). -->
+    <canvas class="scene" aria-hidden="true"></canvas>
     <!-- NAVEGAÇÃO: links para as seções desta página. -->
     <header class="site-header">
       <div class="container header-inner">
@@ -626,42 +629,6 @@
                 <path d="M7 7h10v10"></path>
                 <path d="M7 17 17 7"></path></svg
             ></a>
-          </div>
-        </div>
-        <div class="education">
-          <h3>Minha formação</h3>
-          <div>
-            <span class="education-time">2024 — ATUAL</span>
-            <h4>Ciência da Computação</h4>
-            <p>FAM · Faculdade de Americana</p>
-            <span class="education-note">6º semestre · Em busca de estágio em tecnologia</span>
-          </div>
-          <div>
-            <span class="education-time">2021 — 2023</span>
-            <h4>Desenvolvimento de Sistemas</h4>
-            <p>Etec Polivalente de Americana · Formação técnica</p>
-          </div>
-        </div>
-        <div class="skills-heading">
-          <h3>Tecnologias que fazem parte do meu trabalho</h3>
-          <span>APRENDIZADO CONTÍNUO</span>
-        </div>
-        <div class="skills-grid">
-          <div>
-            <span>01 / INTERFACES</span>
-            <h4>Front-end</h4>
-            <p>JavaScript · TypeScript · React · Next.js · Tailwind CSS</p>
-          </div>
-          <div>
-            <span>02 / DADOS E INTEGRAÇÕES</span>
-            <h4>Back-end</h4>
-            <p>Supabase · SQL · Prisma · Zod</p>
-            <small>Conhecimentos básicos a intermediários</small>
-          </div>
-          <div>
-            <span>03 / CRIAÇÃO E ENTREGA</span>
-            <h4>Ferramentas</h4>
-            <p>Figma · Git · GitHub · Vercel</p>
           </div>
         </div>
       </section>
